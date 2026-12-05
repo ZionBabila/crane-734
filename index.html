@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en-us">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>Crane 734</title>
+    <style>
+      html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #090c1c; }
+      #unity-canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; outline: none; }
+      #loader { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+                font-family: system-ui, sans-serif; color: #ecf4ff; background: #090c1c; }
+      #loader h1 { margin: 0 0 18px; font-size: 44px; letter-spacing: 2px; color: #ffd60a; text-shadow: 0 0 18px rgba(0, 229, 255, 0.6); }
+      #bar { width: min(420px, 70vw); height: 16px; border: 3px solid #00e5ff; border-radius: 12px; overflow: hidden; }
+      #fill { width: 0; height: 100%; background: #ff2e88; transition: width 0.2s; }
+      #note { margin-top: 14px; font-size: 15px; opacity: 0.8; text-align: center; padding: 0 20px; }
+    </style>
+  </head>
+  <body>
+    <canvas id="unity-canvas" tabindex="-1"></canvas>
+    <div id="loader">
+      <h1>CLAW</h1>
+      <div id="bar"><div id="fill"></div></div>
+      <div id="note">Pair the Claw Controller over Bluetooth with this device and press a button on it to play with it.</div>
+    </div>
+    <script src="Build/WebGL-Crane734.loader.js"></script>
+    <script>
+      var canvas = document.querySelector("#unity-canvas");
+      createUnityInstance(canvas, {
+        arguments: [],
+        dataUrl: "Build/WebGL-Crane734.data.unityweb",
+        frameworkUrl: "Build/WebGL-Crane734.framework.js.unityweb",
+        codeUrl: "Build/WebGL-Crane734.wasm.unityweb",
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: "DefaultCompany",
+        productName: "Crane 734",
+        productVersion: "1.0",
+        // render at CSS pixels: at 2x the full-window canvas showed only its top-left quarter,
+        // and 1x is also kinder to phones
+        devicePixelRatio: 1,
+      }, function (progress) {
+        document.getElementById("fill").style.width = Math.round(progress * 100) + "%";
+      }).then(function () {
+        document.getElementById("loader").style.display = "none";
+        canvas.focus();
+      }).catch(function (message) {
+        alert(message);
+      });
+    </script>
+  </body>
+</html>
